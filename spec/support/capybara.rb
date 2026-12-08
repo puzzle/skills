@@ -28,3 +28,31 @@ end
 
 # ToDo: Remove when capybara is updated. Required to remove deprecation warnings coming from capybara. See: https://github.com/teamcapybara/capybara/issues/2779
 Selenium::WebDriver.logger.ignore(:clear_local_storage, :clear_session_storage)
+
+# TODO: Remove when capybara > 3.40.0 is released (backport of teamcapybara/capybara@0a1a87bbce).
+# Chrome 158+ rejects the '*' origin in Storage.clearDataForOrigin, which breaks reset!.
+require 'capybara/selenium/driver'
+require 'capybara/selenium/driver_specializations/chrome_driver'
+
+module ChromeResetOriginFix
+  def reset!
+    origin = reset_origin
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    execute_cdp('Network.clearBrowserCookies')
+    return unless origin && clear_all_storage?
+
+    execute_cdp('Storage.clearDataForOrigin', origin: origin, storageTypes: 'local_storage')
+  end
+
+  private
+
+  def reset_origin
+    return unless @browser
+
+    switch_to_window(window_handles.first)
+    origin = Addressable::URI.parse(current_url)&.origin
+    origin if origin&.start_with?('http')
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetOriginFix)
