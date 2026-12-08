@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.4.2](https://github.com/puzzle/skills/compare/6.4.1...6.4.2) (2026-12-08)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump cross-spawn ([#1267](https://github.com/puzzle/skills/issues/1267)) ([9d51f70](https://github.com/puzzle/skills/commit/9d51f708639bf3434c80ca9cbf9c6ac756f4f4b7))
+* **deps:** bump the bundler group across 1 directory with 2 updates ([#1266](https://github.com/puzzle/skills/issues/1266)) ([0f573ad](https://github.com/puzzle/skills/commit/0f573aded6a17aad69e5c0e66418a2c32f9ddae4))
+
 ## [6.4.1](https://github.com/puzzle/skills/compare/6.4.0...6.4.1) (2026-11-13)
 
 
