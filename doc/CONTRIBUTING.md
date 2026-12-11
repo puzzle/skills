@@ -6,7 +6,7 @@
 
 ## Contributing
 Feel free to tackle one of the issues or start work on a completely new feature  
-All you need to do is adhere to the Definion of Done below
+All you need to do is adhere to the Definition of Done below
 
 #### Definition of Done
 
@@ -19,8 +19,8 @@ All you need to do is adhere to the Definion of Done below
 -   Make sure your code follows the Guidelines linked below 
 
 #### Code Guidelines
-- [Ruby Style Guide](https://github.com/rubocop-hq/ruby-style-guide)  
-- [Rails Style Guide](https://github.com/rubocop-hq/rails-style-guide)  
+- [Ruby Style Guide](https://github.com/rubocop/ruby-style-guide)  
+- [Rails Style Guide](https://github.com/rubocop/rails-style-guide)  
 
 - Use spaces instead of tabs
 
