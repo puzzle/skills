@@ -67,10 +67,10 @@ class CrudController < ListController
   #
   # Specify a :location option if you wish to do a custom redirect.
   def create(**options, &)
-    raise CanCan::AccessDenied unless can? :create, model_class
-
     model_class.transaction do
       assign_attributes
+      raise CanCan::AccessDenied unless can? :create, entry
+
       created = with_callbacks(:create, :save) { entry.save }
       respond(created,
               **options.reverse_merge(status: :created, render_on_unsaved: :new),
@@ -123,7 +123,7 @@ class CrudController < ListController
   #
   # Specify a :location option if you wish to do a custom redirect.
   def destroy(**options, &)
-    raise CanCan::AccessDenied unless can? :destroy, model_class
+    raise CanCan::AccessDenied unless can? :destroy, entry
 
     model_class.transaction do
       destroyed = run_callbacks(:destroy) { entry.destroy }

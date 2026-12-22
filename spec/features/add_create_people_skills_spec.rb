@@ -12,8 +12,12 @@ describe :people do
 
     it 'Adds existing skill to people-skills' do
       skill = skills(:junit)
+      skill_attributes = skill.attributes
       within '#remote_modal' do
         select_skill(skill)
+        %w[radar portfolio default_set].each do |attribute|
+          expect(page).to have_css("#people_skill_skill_attributes_#{attribute}[disabled]", visible: false)
+        end
         select_level(4)
         select_star_rating(4)
         check("people_skill_certificate")
@@ -25,6 +29,7 @@ describe :people do
                         '.alert-success',
                         text: t('crud.create.flash.success', model: skill)
                       )
+      expect(skill.reload.attributes).to eq skill_attributes
     end
 
     ["Web Components", "WebComponents", "web components", "webcomponents", " w e b co  mpo ne n   ts"].each do |query|

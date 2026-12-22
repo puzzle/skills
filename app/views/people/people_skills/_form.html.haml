@@ -6,9 +6,9 @@
             = sf.select :id, options_for_select(skills_dropdown_options, disabled: person.skills.pluck(:id)), {},
                 {data: {"people-skills-target": "skillsDropdown"}}
             = sf.hidden_field :title, {data: {"people-skills-target": "skillTitle"}}
-            = sf.hidden_field :default_set, value: false
-            = sf.hidden_field :radar, value: Settings.radar[1]
-            = sf.hidden_field :portfolio, value: Settings.portfolio[1]
+            = sf.hidden_field :default_set, value: false, data: {"people-skills-target": "newSkillField"}
+            = sf.hidden_field :radar, value: Settings.radar[1], data: {"people-skills-target": "newSkillField"}
+            = sf.hidden_field :portfolio, value: Settings.portfolio[1], data: {"people-skills-target": "newSkillField"}
 
             %div
                 = sf.label :category

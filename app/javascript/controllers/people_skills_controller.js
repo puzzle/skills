@@ -3,7 +3,7 @@ import SlimSelect from 'slim-select'
 
 
 export default class extends Controller {
-    static targets = ['switch', 'label', 'skillsDropdown', 'categoriesDropdown', 'skillTitle']
+    static targets = ['switch', 'label', 'skillsDropdown', 'categoriesDropdown', 'skillTitle', 'newSkillField']
     static values = {translations: Array }
     levels = ["Nicht Bewertet", "Trainee", "Junior", "Professional", "Senior", "Expert"]
     skills = Array.from(this.hasSkillsDropdownTarget ? this.skillsDropdownTarget.options : []).map(e => { return { id: e.value, title: e.innerHTML } })
@@ -60,6 +60,7 @@ export default class extends Controller {
 
         this.skillTitleTarget.value = newVal[0].text
         Array.from(this.categoriesDropdownTarget.parentElement.children).forEach(e => e.hidden = is_existing_skill);
+        this.newSkillFieldTargets.forEach(e => e.disabled = is_existing_skill);
         this.categoriesDropdownTarget.value = is_existing_skill ? skill_category_id : ""
     }
 

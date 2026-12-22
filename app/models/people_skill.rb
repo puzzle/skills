@@ -43,12 +43,14 @@ class PeopleSkill < ApplicationRecord
   scope :core_competence, -> { where('core_competence = true') }
 
   def skill_attributes=(attributes)
-    if Skill.exists?(attributes[:id])
-      self.skill = Skill.find(attributes[:id])
+    attributes = attributes.to_h.with_indifferent_access
+    existing_skill = find_existing_skill(attributes.delete(:id))
+    # Skills are shared between all people, so an existing one is only linked, never modified
+    if existing_skill
+      self.skill = existing_skill
     else
-      attributes.delete(:id)
+      super
     end
-    super
   end
 
   def before_actions
@@ -74,5 +76,12 @@ class PeopleSkill < ApplicationRecord
   def update_associations_updated_at
     timestamp = Time.zone.now
     person.update!(associations_updated_at: timestamp)
+  end
+
+  private
+
+  # The add skill form submits the title as id for new skills, which must not be cast to an integer
+  def find_existing_skill(id)
+    Skill.find_by(id:) if id.to_s.match?(/\A\d+\z/)
   end
 end
