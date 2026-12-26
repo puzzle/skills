@@ -1,12 +1,13 @@
+- levels = (0..5).map { |level| ti("people_skills.levels_by_id.#{level}") }
 %div.d-flex.flex-row.align-items-center{id: "filter-row-#{i}"}
   %div.filter-container
-    %div.w-100.d-flex.flex-row.justify-content-start{data: {controller: "skills-level"}}
+    %div.w-100.d-flex.flex-row.justify-content-start{data: {controller: "skills-level", "skills-level-translations-value": levels}}
       %div.w-50.align-self-end{"data-controller": "dropdown"}
         = skill_select(form, filter.skill_id)
       %div.w-25.d-flex.flex-column.align-items-center
         %label.form-label.text-gray.fs-6{"data-skills-level-target": "label"}= ti "people_skills.levels_by_id.#{filter.level}"
         = form.range_field "level[]", min: 1, max: 5, value: filter.level, class: "form-range w-75",
-                                "data-action": "change->skills-level#toggleLevel",
+                                "data-action": "input->skills-level#displayLevelLabel",
                                 "data-skills-level-target": "switch", onchange: "this.form.requestSubmit()"
       %div.w-25.d-flex.flex-column.align-items-center
         %span.fs-6.text-gray

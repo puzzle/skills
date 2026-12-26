@@ -24,6 +24,17 @@ describe :skill_search do
       expect(page).to have_field("interest[0]", with: 5, visible: false)
     end
 
+    it 'Should update level label while the slider is still being dragged' do
+      visit skill_search_index_path({ skill_id: [skill.id], level: [1], 'interest[0]': 5 })
+      expect(page).to have_css('label', text: t('global.people_skills.levels_by_id.1'), exact_text: true)
+
+      while_dragging_to_maximum(find_field('level[]')) do
+        expect(page).to have_css('label', text: t('global.people_skills.levels_by_id.5'), exact_text: true)
+        expect(page).to have_current_path(/level%5B%5D=1/)
+      end
+      expect(page).to have_current_path(/level%5B%5D=5/)
+    end
+
     it 'Should return add skill to search message if skill id is not given' do
       visit skill_search_index_path({ skill_id: [''], level: [3], "interest[0]": 5 })
       expect(page).to have_field("level[]", with: 3)
