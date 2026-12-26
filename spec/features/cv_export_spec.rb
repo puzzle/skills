@@ -31,6 +31,16 @@ describe :people do
       expect(page).to have_text('Expert')
     end
 
+    it 'should update label while the range is still being dragged' do
+      visit person_path(people(:bob))
+      page.all('a', text: 'Export').first.click
+
+      page.first('#skillsByLevel').click
+      while_dragging_to_maximum(page.find('#levelValue')) do
+        expect(page).to have_text('Expert')
+      end
+    end
+
     it 'should display info message after downloading the cv' do
       visit person_path(people(:bob))
       page.all('a', text: 'Export').first.click

@@ -27,7 +27,7 @@
 
     %div{"data-skills-filter-target": "container"}
       = f.label t("global.people_skills.levels.trainee"), "data-skills-filter-target": "label", class: "w-100"
-      = f.range_field :levelValue, min: 1, max: 5, value: 1, class: "form-range w-25", "data-action": "change->skills-filter#toggleLevel", "data-skills-filter-target": "switch"
+      = f.range_field :levelValue, min: 1, max: 5, value: 1, class: "form-range w-25", "data-action": "input->skills-filter#toggleLevel", "data-skills-filter-target": "switch"
   .mb-2.w-100.form-check.form-switch
     = f.check_box :anon, class: "form-check-input"
     = f.label t(".anonymised_cv"), class: "form-check-label w-100"
